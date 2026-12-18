@@ -17,7 +17,22 @@ O **Bate Ponto** é uma solução completa de registro de ponto eletrônico dese
 
 A solução combina um **terminal Android fixo (modo quiosque)** com **reconhecimento facial 100% offline**, um **painel web gerencial protegido** e uma **rotina automatizada de geração e envio de espelhos de ponto em PDF não editável** para todos os colaboradores no fechamento de cada mês.
 
->  **Nota de Portfólio:** Este repositório/documento tem finalidade exclusivamente demonstrativa de arquitetura e resultado. O código-fonte, credenciais, regras internas de banco e detalhes de infraestrutura são **não são expostos publicamente**.
+>  **Nota de Portfólio:** Este repositório/documento tem finalidade exclusivamente demonstrativa de arquitetura e resultado. O código-fonte, credenciais, regras internas de banco e detalhes de infraestrutura **não são expostos**.
+
+---
+
+##  Registros do Sistema
+
+
+### Terminal Biométrico (Modo Quiosque)
+![Terminal de Reconhecimento Facial](WhatsApp%20Image%202026-12-18%20at%2014.19.01.jpeg)
+
+*Reconhecimento facial em tempo real no dispositivo, confirmação visual e abertura automática do registro de ponto.*
+
+### Painel Web Gerencial e Folha A4
+![Painel Web de Controle de Ponto](Screenshot%202026-12-18%20140944.png)
+
+*Dashboard mensal com indicadores (KPIs), resumo consolidado por colaborador e pré-visualização/impressão da Folha de Ponto em formato A4.*
 
 ---
 
@@ -25,8 +40,7 @@ A solução combina um **terminal Android fixo (modo quiosque)** com **reconheci
 
 Antes da solução, o controle de ponto enfrentava problemas comuns em operações industriais:
 
-- **Erro de ponto:** uso de senhas/PINs compartilhados ou registro em nome de terceiros.
-- **Dependência de internet para reconhecimento:** soluções em nuvem geram custo por leitura e falham quando a conexão oscila no chão de fábrica.
+- **Fraude de ponto:** uso de senhas/PINs compartilhados ou registro em nome de terceiros.
 - **Processo manual de fechamento:** conferência de batidas em planilhas, risco de edição indevida pelo colaborador e retrabalho do RH no início de cada mês.
 - **Experiência ruim no terminal:** interfaces complexas, fluxos engessados e necessidade de manutenção constante.
 
@@ -34,7 +48,7 @@ Antes da solução, o controle de ponto enfrentava problemas comuns em operaçõ
 
 ##  A Solução
 
-Foi construído um ecossistema em três camadas:
+Foram construídos um ecossistema em três camadas:
 
 1. **Terminal Biométrico (Android / Flutter):**
    - Reconhecimento facial automático e contínuo, sem toque manual.
@@ -44,13 +58,13 @@ Foi construído um ecossistema em três camadas:
 
 2. **Backend e Serviços em Nuvem (Serverless):**
    - Banco relacional na nuvem com políticas de acesso e integridade.
-   - Funções de borda (*Edge Functions*) para geração de relatórios e disparo de e-mails.
+   - Funções (*Edge Functions*) para geração de relatórios e disparo de e-mails.
    - Armazenamento seguro de arquivos gerados.
 
 3. **Portal Web Gerencial + Automação Mensal:**
    - Painel web responsivo para consulta mensal, visão de indicadores (KPIs), impressão de resumo e visualização/impressão da folha individual em formato A4 oficial.
    - Proteção de acesso realizada na camada de borda (autenticação server-side com sessão assinada), sem expor o painel publicamente.
-   - Rotina agendada que fecha o mês automaticamente no dia 1º gera o espelho individual em **PDF não editável** e envia por e-mail para cada colaborador com domínio corporativo verificado.
+   - Rotina agendada que fecha o mês automaticamente no dia 1º, gera o espelho individual em **PDF não editável** e envia por e-mail para cada colaborador com domínio corporativo verificado.
 
 ---
 
